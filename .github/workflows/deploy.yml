@@ -32,9 +32,9 @@ jobs:
       - name: Build static export
         env:
           STATIC_EXPORT: "true"
-          # Subpath for the project page josepablocc.github.io/personal-portfolio.
-          # Set to "" if you switch to a custom domain or a <user>.github.io repo.
-          PAGES_BASE_PATH: "/personal-portfolio"
+          # Root path — served at the custom domain josecamacho.dev (see public/CNAME).
+          # Set back to "/personal-portfolio" to use the github.io project-page URL.
+          PAGES_BASE_PATH: ""
         run: npm run build
 
       # Stops GitHub Pages' Jekyll from hiding the _next/ asset folder
