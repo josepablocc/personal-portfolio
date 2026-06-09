@@ -117,11 +117,12 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Soft scroll-down cue to the About section */}
+      {/* Soft scroll-down cue to the About section (hidden on small screens to
+          avoid overlapping the stacked CTAs/socials on phones) */}
       <motion.a
         href="#about"
         aria-label="Scroll to About"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted transition-colors hover:text-mint"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-muted transition-colors hover:text-mint sm:block"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
