@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────── STYLE.md tokens (§2–§3) ───────────────────────── */
+:root {
+  /* backgrounds — intense green over near-black (degraded gradient base) */
+  --bg-base: #04160a;
+  --panel: #0a2712;
+  --panel-2: #0f3318;
+  --border: #1b4527;
+
+  /* green accent system (was warm terracotta/amber) */
+  --terra: #d2643e; /* legacy warm — no longer used directly */
+  --coral: #e0613f;
+  --amber: #e8ae5a;
+  --sage: #8fa06b; /* olive green — occasional accent */
+  --emerald: #4cb587; /* PRIMARY green — CTAs, links, chips, prompt > */
+  --mint: #82d9ad; /* lighter green — eyebrows, mono labels, highlights */
+
+  /* text */
+  --cream: #f3e9db;
+  --muted: #a8b0a2; /* neutral green-gray for readability on the green base */
+
+  --radius-card: 14px;
+  --radius-chip: 16px;
+  --radius-logo: 28px;
+
+  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.42);
+  --glow-amber: 0 0 24px rgba(232, 174, 90, 0.42);
+  --glow-strong: 0 0 40px rgba(210, 100, 62, 0.35);
+  --glow-green: 0 0 24px rgba(76, 181, 135, 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* clear the fixed navbar on anchor jumps */
+  }
+
+  body {
+    background-color: var(--bg-base);
+    /* mostly-black field with intense, contained emerald glows + dot grid */
+    background-image:
+      /* tighter top vignette — intense green that falls off fast into near-black */
+      radial-gradient(ellipse 85% 50% at 50% -14%, rgba(16, 92, 44, 0.3), transparent 48%),
+      radial-gradient(circle at 90% 6%, rgba(76, 181, 135, 0.16), transparent 42%),
+      radial-gradient(circle at 4% 99%, rgba(34, 140, 74, 0.12), transparent 40%),
+      radial-gradient(rgba(243, 233, 219, 0.03) 1.4px, transparent 1.4px);
+    background-size: auto, auto, auto, 46px 46px;
+    background-attachment: fixed;
+    color: var(--cream);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--emerald);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  a:hover {
+    color: var(--mint);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(76, 181, 135, 0.32);
+    color: var(--cream);
+  }
+}
+
+@layer components {
+  /* STYLE.md §4 — eyebrow */
+  .eyebrow {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+
+  /* STYLE.md §5 — mono prompt accent */
+  .prompt {
+    font-family: var(--font-geist-mono), monospace;
+    color: var(--mint);
+  }
+  .prompt::before {
+    content: "> ";
+    color: var(--emerald);
+  }
+
+  /* STYLE.md §6 — terminal window dots */
+  .win-dots {
+    display: inline-flex;
+    gap: 8px;
+  }
+  .win-dots i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .win-dots i:nth-child(1) {
+    background: var(--emerald);
+  }
+  .win-dots i:nth-child(2) {
+    background: var(--mint);
+  }
+  .win-dots i:nth-child(3) {
+    background: var(--sage);
+  }
+}
+
+/* Respect reduced-motion: calm all animation/transition globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

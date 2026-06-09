@@ -1,0 +1,18 @@
+# keep the build context tiny: only ship the prebuilt standalone output
+node_modules
+.git
+.gitignore
+.DS_Store
+.env*.local
+.vercel
+*.tsbuildinfo
+npm-debug.log*
+README.md
+Makefile
+Dockerfile
+claude
+
+# ignore .next except the standalone server + static assets we actually package
+.next/*
+!.next/standalone
+!.next/static
