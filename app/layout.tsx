@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     description,
     url: "https://josecamacho.dev",
     siteName: site.shortName,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${site.shortName} — ${site.role}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.shortName} — ${site.role}`,
     description,
+    images: ["/og.png"],
   },
 };
 
