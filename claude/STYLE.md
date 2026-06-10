@@ -1,67 +1,72 @@
-# STYLE.md — JPlatform Services
+# STYLE.md — josecamacho.dev portfolio
 
-Design system for the JPlatform Services website. **Tech but warm**: a dark, terminal-inspired aesthetic (à la Sysdig) built on a warm terracotta + amber palette instead of the usual blue/cyan.
+Design system for the personal portfolio of **Jose Pablo Camacho** (Platform / Backend / Cloud &
+DevOps Engineer). **Dark, green, terminal-inspired**: a deep green-black field with an emerald + mint
+accent system and a fully **monospace** typeface — reads like a modern cloud-native / SRE tool.
 
-> **For Claude Code:** treat this file as the source of truth for visual style. Use the CSS variables in `:root` for all colors, the two web fonts below, and reuse the documented component patterns (cards, chips, eyebrows, terminal panels). Keep the dark background dominant (~70% of the page), terracotta as the primary accent, amber for glows and mono details. Don't introduce blue.
+> **For Claude Code:** this file is the source of truth for visual style. The live tokens live in
+> [`app/globals.css`](../app/globals.css) (`:root`) and are mirrored into Tailwind in
+> [`tailwind.config.ts`](../tailwind.config.ts). Keep the background near-black-green and dominant,
+> **emerald** as the primary accent, **mint** for labels/highlights, everything in **Geist Mono**.
+> **No orange/gold/blue** — green only.
 
 ---
 
 ## 1. Fonts
 
-Use web fonts (the deck used Calibri / Courier New, which are PowerPoint-only — these are the web equivalents that give the same look):
+The whole site is **Geist** (Vercel's typeface), self-hosted via the [`geist`](https://www.npmjs.com/package/geist)
+npm package — no Google Fonts / network request. Loaded in [`app/layout.tsx`](../app/layout.tsx) as CSS
+variables on `<html>`.
 
-- **Inter** — headings + body (clean, modern sans). Swap for **Carlito** if you want an exact Calibri match.
-- **JetBrains Mono** — eyebrows, labels, terminal/code details (the "tech" signal).
+- **Geist Mono** (`--font-geist-mono`) — **everything**: headings, body, labels, nav, buttons. This is
+  the "techy/terminal" signal. Both Tailwind `font-sans` and `font-mono` map to it.
+- **Geist Sans** (`--font-geist-sans`) — kept available as `font-sansAlt` if a non-mono fallback is
+  ever wanted for long body copy. Currently unused.
 
-```html
-<!-- in <head> -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+```ts
+// app/layout.tsx
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+// <html className={`${GeistSans.variable} ${GeistMono.variable}`}>
 ```
 
 ---
 
 ## 2. Color tokens
 
-> **Portfolio variant (active):** this site is **green-forward** — a deep green-black base with an
-> **emerald + mint** accent system. The original warm terracotta/amber/gold has been retired (kept
-> as legacy tokens only). Cooler, "tech" mood. The values below are the live ones.
-
 ```css
 :root {
-  /* backgrounds — intense green over near-black, degraded gradient */
-  --bg-base:  #04160A;  /* near-black green — page background (warm orig: #16100B) */
-  --panel:    #0A2712;  /* cards / panels                    (warm orig: #23190F) */
-  --panel-2:  #0F3318;  /* alternate panels / neutral chip   (warm orig: #2C2014) */
-  --border:   #1B4527;  /* subtle green card border          (warm orig: #4A3829) */
-  /* body: tight top vignette radial-gradient(ellipse 90% 55% at 50% -12%, rgba(16,92,44,.42), transparent 50%) + contained emerald glows over a mostly-black field */
+  /* backgrounds — intense green over near-black (degraded gradient base) */
+  --bg-base:  #04160A;  /* near-black green — page background */
+  --panel:    #0A2712;  /* cards / panels */
+  --panel-2:  #0F3318;  /* alternate panels / neutral chip */
+  --border:   #1B4527;  /* subtle green card border */
 
   /* green accent system */
   --emerald:  #4CB587;  /* PRIMARY accent — CTAs, links, chips, prompt >, name, work icons */
   --mint:     #82D9AD;  /* lighter green — eyebrows, mono labels, clocks, highlights */
   --sage:     #8FA06B;  /* olive green — occasional accent (one win-dot) */
 
-  /* legacy warm tokens — RETIRED, kept only for reference (do not use) */
-  --terra:    #D2643E;
-  --coral:    #E0613F;
-  --amber:    #E8AE5A;
-
   /* text */
   --cream:    #F3E9DB;  /* headings + light text */
-  --muted:    #A8B0A2;  /* body / secondary text — neutral green-gray (warm orig: #B49A82) */
+  --muted:    #A8B0A2;  /* body / secondary text — neutral green-gray */
+
+  /* legacy warm tokens still defined in code but RETIRED — do not use */
+  --terra: #D2643E;  --coral: #E0613F;  --amber: #E8AE5A;
 }
 ```
 
 **Hierarchy / dominance:** green-black background dominates → **emerald** is the main interactive
 accent → **mint** for eyebrows, mono labels & highlights → sage for the odd touch → cream/muted for
-text. Ambient glows are all green. **No orange/gold** — the warm palette is retired.
+text. Ambient glows are all green.
 
-**Contrast notes:** `--cream` and `--muted` both pass on the dark backgrounds. Avoid `--muted` for anything smaller than ~14px or critical (use `--cream`). Accent colors (`--emerald`, `--mint`) are for highlights and large text, not body copy.
+**Contrast notes:** `--cream` and `--muted` both pass on the dark backgrounds. Avoid `--muted` for
+anything critical under ~14px (use `--cream`). Accents (`--emerald`, `--mint`) are for highlights and
+large/mono text, not long body copy.
 
 ---
 
-## 3. Tokens: radius, spacing, shadow
+## 3. Tokens: radius, shadow, glow
 
 ```css
 :root {
@@ -69,76 +74,72 @@ text. Ambient glows are all green. **No orange/gold** — the warm palette is re
   --radius-chip: 16px;
   --radius-logo: 28px;
 
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
-
-  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.38);
-  --glow-amber:  0 0 24px rgba(232, 174, 90, 0.42); /* warm glow on chips/logo */
-  --glow-strong: 0 0 40px rgba(210, 100, 62, 0.35);
+  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.42);
+  --glow-green:  0 0 24px rgba(76, 181, 135, 0.34); /* green glow on chips / primary buttons */
 }
 ```
+
+Mirrored in Tailwind as `rounded-card`/`rounded-chip`, `shadow-card`, `shadow-glow-green`.
 
 ---
 
-## 4. Typography scale
+## 4. Typography
+
+Everything is Geist Mono. Headings included — that's the look.
 
 ```css
-body { font-family: "Inter", system-ui, sans-serif; color: var(--cream); line-height: 1.6; }
+body { font-family: var(--font-geist-mono), ui-monospace, monospace; color: var(--cream); line-height: 1.6; }
 
-.h-hero    { font-size: 3.25rem;  font-weight: 800; line-height: 1.1;  letter-spacing: -0.02em; } /* 52px */
-.h-section { font-size: 2.125rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; } /* 34px */
-.h-card    { font-size: 1.125rem; font-weight: 700; }                                              /* 18px */
-.body      { font-size: 1.0625rem; font-weight: 400; color: var(--muted); }                        /* 17px */
-.body-sm   { font-size: 0.875rem;  color: var(--muted); }                                          /* 14px */
+/* hero name      */  font-weight: 800; ~2.75–4.25rem; "Jose Pablo" in --emerald, rest --cream
+/* big role line  */  Geist Mono; ~1.9rem; --emerald; a "> " prompt + blinking cursor (RoleTicker)
+/* section title  */  font-mono; font-bold; ~1.75–2.1rem; --cream
+/* card title     */  font-mono; font-bold; ~1rem; --cream
+/* body           */  ~1.0625rem; --muted
 
 .eyebrow {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-geist-mono), monospace;
   font-size: 0.8rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--amber);
+  color: var(--mint);
 }
 ```
 
-Section eyebrows mirror the deck: `01 / SOBRE MÍ`, `02 / EL PROBLEMA`, `05 / SERVICIOS`, etc.
+Section eyebrows are numbered: `01 / ABOUT`, `02 / SKILLS`, `03 / EXPERIENCE & PROJECTS`, …
 
 ---
 
 ## 5. Signature effects
 
-These are what make the style read as "tech but warm." Don't skip them.
-
-### Page background — warm glows + dot grid
+### Page background — degraded green gradient + emerald glows + dot grid
 
 ```css
 body {
   background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle at 88% 12%, rgba(210,100,62,0.20), transparent 55%),
-    radial-gradient(circle at 6% 95%, rgba(232,174,90,0.10), transparent 40%),
-    radial-gradient(rgba(243,233,219,0.045) 1.4px, transparent 1.4px); /* dot grid */
-  background-size: auto, auto, 46px 46px;
+    radial-gradient(ellipse 85% 50% at 50% -14%, rgba(16,92,44,0.30), transparent 48%), /* top vignette */
+    radial-gradient(circle at 90% 6%, rgba(76,181,135,0.16), transparent 42%),
+    radial-gradient(circle at 4% 99%, rgba(34,140,74,0.12), transparent 40%),
+    radial-gradient(rgba(243,233,219,0.03) 1.4px, transparent 1.4px);                   /* dot grid */
+  background-size: auto, auto, auto, 46px 46px;
   background-attachment: fixed;
 }
 ```
 
-For the hero section, use stronger, centered glows:
+The hero adds its own contained corner glows (top-left + bottom-right) so the headline area stays dark:
 
 ```css
 .hero {
   background-image:
-    radial-gradient(circle at 30% 42%, rgba(210,100,62,0.30), transparent 58%),
-    radial-gradient(circle at 85% 85%, rgba(232,174,90,0.16), transparent 45%);
+    radial-gradient(circle at 14% 22%, rgba(40,160,86,0.22), transparent 42%),
+    radial-gradient(circle at 92% 90%, rgba(76,181,135,0.15), transparent 40%);
 }
 ```
 
 ### Mono prompt accent
 
 ```css
-.prompt { font-family: "JetBrains Mono", monospace; color: var(--amber); }
-.prompt::before { content: "> "; color: var(--terra); }
+.prompt { font-family: var(--font-geist-mono), monospace; color: var(--mint); }
+.prompt::before { content: "> "; color: var(--emerald); }
 ```
 
 ---
@@ -153,98 +154,113 @@ For the hero section, use stronger, centered glows:
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
-  padding: var(--space-3);
+  padding: 1.5rem;
 }
+/* hover: translateY(-3px) + green glow */
 ```
 
-### Icon chip (squircle with warm glow)
+### Icon chip (squircle with green glow)
 
 ```css
 .chip {
   width: 56px; height: 56px;
   border-radius: var(--radius-chip);
-  background: var(--terra);
+  background: var(--emerald);
   color: var(--cream);
   display: grid; place-items: center;
-  box-shadow: var(--glow-amber);
+  box-shadow: var(--glow-green);
 }
 .chip svg { width: 28px; height: 28px; }
 ```
 
-Icons: use **Lucide** (`lucide-react` / `lucide`) or Font Awesome. The deck used Font Awesome.
+Icons: **Lucide** (`lucide-react`) for UI glyphs; **react-icons** (Simple Icons / Font Awesome /
+VS Code) for the brand tech logos. Brand logos are rendered **monochrome** (cream → emerald on hover)
+so they stay on-palette.
 
-### Logo "JP"
+### Tech chip (pill tag)
 
-A larger chip: ~120px square, `border-radius: var(--radius-logo)`, background `--terra`, optional `1px solid var(--amber)` border, same glow. "JP" in Inter 800, color `--cream`.
+```css
+border: 1px solid var(--border); background: var(--panel-2);
+border-radius: var(--radius-chip); color: var(--muted);
+font-family: var(--font-geist-mono); font-size: 0.78rem; padding: 0.25rem 0.75rem;
+```
+
+### Brand / favicon
+
+Nav brand is text: `josecamacho` in `--cream` + `.dev` in `--emerald`, Geist Mono bold. Favicon
+([`app/icon.svg`](../app/icon.svg)) is a rounded emerald tile with "JP" in a monospace font.
 
 ### Terminal panel (window dots + mono path)
 
-Used for the "experience" and "contact" blocks.
+Used for the `~/about`, `~/timezone`, `~/contact` blocks.
 
 ```css
-.win-dots { display: flex; gap: 8px; }
 .win-dots i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-.win-dots i:nth-child(1) { background: var(--terra); }
-.win-dots i:nth-child(2) { background: var(--amber); }
+.win-dots i:nth-child(1) { background: var(--emerald); }
+.win-dots i:nth-child(2) { background: var(--mint); }
 .win-dots i:nth-child(3) { background: var(--sage); }
 ```
 
-```html
-<div class="card">
-  <div style="display:flex; align-items:center; gap:.9rem;">
-    <span class="win-dots"><i></i><i></i><i></i></span>
-    <span class="eyebrow" style="text-transform:none; letter-spacing:0;">~/experiencia</span>
-  </div>
-  <!-- panel content -->
-</div>
-```
-
-### Buttons (suggested — consistent with the palette)
+### Buttons
 
 ```css
-.btn {
-  font-family: "Inter", sans-serif; font-weight: 600; font-size: 1rem;
-  padding: 0.75rem 1.5rem; border-radius: 10px; cursor: pointer;
-  border: 1px solid transparent; transition: transform .12s ease, box-shadow .12s ease;
-}
-.btn-primary { background: var(--terra); color: var(--cream); box-shadow: var(--glow-amber); }
-.btn-primary:hover { transform: translateY(-1px); }
-.btn-ghost { background: transparent; color: var(--cream); border-color: var(--border); }
-.btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+.btn { font-family: var(--font-geist-mono); font-weight: 600; font-size: 0.875rem;
+       padding: 0.75rem 1.25rem; border-radius: 10px; }
+.btn-primary { background: var(--emerald); color: var(--cream); box-shadow: var(--glow-green); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--emerald); color: var(--emerald); }
 ```
 
-### Links & focus (suggested)
+### Links & focus
 
 ```css
-a { color: var(--terra); text-decoration: none; }
-a:hover { color: var(--amber); }
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+a { color: var(--emerald); text-decoration: none; }
+a:hover { color: var(--mint); }
+:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
 ```
 
 ---
 
-## 7. Do / Don't
+## 7. Motion
 
-- **Do** keep the background dark and let glows + dot grid carry the texture.
-- **Do** use mono (JetBrains Mono) for labels, eyebrows, prompts, terminal blocks, nav/buttons, **and section/card titles** (this portfolio leans techy and uses mono for headings). Keep body copy and the large hero name in Inter (sans) for readability.
-- **Do** repeat the chip + glow motif for all icons so the page feels cohesive.
-- **Don't** introduce blue/cyan — the whole point is warm.
-- **Don't** put body text in accent colors or in sizes under ~14px in `--muted`.
-- **Don't** add edge accent stripes/bars on cards; use the subtle border + shadow + glow instead.
+Powered by **Framer Motion**:
 
----
+- **Scroll reveals** — fade + slide-up via `whileInView` (`once: true, margin: "-80px"`).
+- **Hero** — staggered entrance; the role line rotates through roles with a blinking cursor.
+- **Hover** — cards/chips lift (`-3px`) and intensify the green glow.
+- **Background** — slow drifting glow on the hero (`animate-glow-drift`).
+- **Tech carousel** — JS `useAnimationFrame` marquee (so it keeps moving even under OS "reduce motion").
 
-## 8. Reference content (from the deck)
-
-- **Brand:** JPlatform Services — *Sitios web y automatización para negocios que quieren crecer.*
-- **Sections:** Quién soy · El problema · Cómo trabajo · En qué creo · Servicios (4 niveles) · Empecemos.
-- **Tagline / prompt line:** `> tu presencia en línea, hecha simple`
-- **Contact:** WhatsApp (pending number), josepablocc543@gmail.com, /in/josepablocamacho
+A global `@media (prefers-reduced-motion: reduce)` block calms CSS animations and transitions.
 
 ---
 
-## 9. Quick start for Claude Code
+## 8. Do / Don't
 
-1. Drop this file in your repo root.
-2. Prompt example: *"Build a one-page landing site for JPlatform Services. Follow STYLE.md exactly: use the CSS variables, the Inter + JetBrains Mono fonts, the dark warm background with dot grid and glows, and the card/chip/terminal-panel patterns. Spanish (CR), sections as listed in section 8."*
-3. Put the `:root` blocks from sections 2 and 3 into a single `tokens.css` (or the top of your global stylesheet) so every component reads from the same variables.
+- **Do** keep the background near-black-green and let glows + dot grid carry the texture.
+- **Do** use **Geist Mono everywhere**, including section and card titles.
+- **Do** repeat the chip + green-glow motif for all icons so the page feels cohesive.
+- **Do** render brand logos monochrome (cream → emerald), never their native brand colors.
+- **Don't** introduce **orange/gold (retired) or blue/cyan** — the whole point is green.
+- **Don't** put body text in accent colors, or in `--muted` under ~14px.
+- **Don't** add edge accent stripes/bars on cards; use the subtle border + shadow + green glow.
+
+---
+
+## 9. Reference content (this portfolio)
+
+- **Owner:** Jose Pablo Camacho — Platform / Backend / Cloud & DevOps Engineer.
+- **Sections:** Hero · About · Skills (tech carousel) · Experience & Projects · Currently Learning ·
+  Costa Rica Timezone · Contact.
+- **Hero prompt line:** `> Platform Engineer` (rotates: Backend / Cloud Platform / DevOps).
+- **Contact:** `contactme@josecamacho.dev`, `/in/josepablocamacho`, `github.com/josepablocc`.
+- **All copy & links** live in [`lib/site.ts`](../lib/site.ts); see [`docs/content.md`](../docs/content.md).
+
+---
+
+## 10. Quick start for Claude Code
+
+1. Tokens live in [`app/globals.css`](../app/globals.css) (`:root`) and [`tailwind.config.ts`](../tailwind.config.ts) — read both; they must stay in sync.
+2. Fonts are the `geist` package (Geist Mono + Sans) wired in [`app/layout.tsx`](../app/layout.tsx). Don't add Google Fonts.
+3. Build new UI from the documented components (card, chip, tech chip, terminal panel, buttons). Stay green, stay mono, keep the dark field dominant.
