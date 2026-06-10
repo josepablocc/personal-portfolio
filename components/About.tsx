@@ -15,7 +15,7 @@ export function About() {
           </div>
 
           {/* Metrics row */}
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
             {site.metrics.map((m) => (
               <div key={m.label} className="rounded-card border border-border bg-panel/60 p-4">
                 <div className="font-mono text-2xl font-bold text-emerald">{m.value}</div>

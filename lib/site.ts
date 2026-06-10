@@ -28,7 +28,6 @@ export const site = {
 
   // Hero rotating sub-roles (mono ticker)
   roles: [
-    "Platform Engineer",
     "Backend Software Engineer",
     "Cloud Platform Engineer",
     "DevOps Engineer",
@@ -36,7 +35,6 @@ export const site = {
 
   metrics: [
     { value: "5+", label: "Years building platforms" },
-    { value: "10,000+", label: "Customers served / env" },
     { value: "1,000+", label: "Internal apps supported" },
     { value: "4", label: "Public clouds" },
   ],
@@ -44,7 +42,7 @@ export const site = {
 
 export const about = {
   paragraphs: [
-    "I'm a Software Platform & Backend Engineer with 5+ years building and operating cloud-native, self-service platforms across AWS, Azure, GCP, and OCI — systems that have served 10,000+ customers and 1,000+ internal applications.",
+    "I'm a Software Platform & Backend Engineer with 5+ years building and operating cloud-native, self-service platforms across AWS, Azure, GCP, and OCI — platforms that have served 1,000+ customers and supported 1,000+ internal applications. The backend services I've built are engineered to handle up to ~100,000 onboarding records per customer.",
     "At Sysdig I build cloud-native microservices on Kubernetes — resilient inter-service communication over REST, gRPC, and NATS in event-driven architectures — programming in Go and Python with SOLID design and GitOps/CI/CD delivery. Before that, at Cargill, I helped build an internal developer platform that let 1,000+ applications deploy themselves on automated cloud infrastructure.",
     "I own incident response end to end (triage → root-cause analysis), instrument systems with Datadog, Prometheus, and Grafana, and lead cross-team initiatives with a product mindset focused on developer experience and secure-by-default patterns.",
   ],
