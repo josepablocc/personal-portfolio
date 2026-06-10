@@ -1,5 +1,6 @@
-import { Mail, Linkedin, Github, MapPin } from "lucide-react";
+import { Linkedin, Github, MapPin } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { EmailCard } from "@/components/EmailCard";
 import { site } from "@/lib/site";
 
 export function Contact() {
@@ -18,12 +19,7 @@ export function Contact() {
 
       <Reveal delay={0.05}>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <ContactLink
-            icon={<Mail className="h-5 w-5" />}
-            label="Email"
-            value={site.email}
-            href={`mailto:${site.email}`}
-          />
+          <EmailCard />
           <ContactLink
             icon={<Linkedin className="h-5 w-5" />}
             label="LinkedIn"
