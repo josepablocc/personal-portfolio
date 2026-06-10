@@ -7,6 +7,7 @@ import { Learning } from "@/components/Learning";
 import { Timezone } from "@/components/Timezone";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { ScrollButton } from "@/components/ScrollButton";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <ScrollButton />
     </>
   );
 }

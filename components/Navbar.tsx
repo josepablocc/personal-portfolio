@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { navLinks } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -53,7 +51,7 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Desktop links */}
+        {/* Desktop links (mobile relies on scrolling + the floating scroll button) */}
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((l) => (
             <li key={l.id}>
@@ -76,46 +74,7 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-
-        {/* Mobile toggle */}
-        <button
-          className="rounded-lg p-2 text-cream md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-border bg-bg-base/95 backdrop-blur-md md:hidden"
-          >
-            <ul className="flex flex-col px-5 py-3">
-              {navLinks.map((l) => (
-                <li key={l.id}>
-                  <a
-                    href={`#${l.id}`}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "block py-3 font-mono text-base font-medium",
-                      active === l.id ? "text-mint" : "text-cream"
-                    )}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

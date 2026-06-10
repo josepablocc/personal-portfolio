@@ -18,7 +18,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-5 pt-20"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden px-5 pb-6 pt-20 sm:pb-8 sm:pt-24"
     >
       {/* Hero-specific stronger glows (STYLE.md §5), slowly drifting */}
       <div
@@ -30,8 +30,9 @@ export function Hero() {
         }}
       />
 
+      <div className="mx-auto flex w-full max-w-5xl flex-1 items-center">
       <motion.div
-        className="mx-auto w-full max-w-5xl"
+        className="w-full"
         variants={container}
         initial="hidden"
         animate="show"
@@ -52,7 +53,7 @@ export function Hero() {
 
         <motion.h1
           variants={item}
-          className="mt-6 max-w-3xl text-[2.75rem] font-extrabold leading-[1.05] tracking-[-0.02em] text-cream sm:text-[3.5rem] md:text-[4.25rem]"
+          className="mt-5 max-w-3xl text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.02em] text-cream sm:mt-6 sm:text-[3.5rem] md:text-[4.25rem]"
         >
           Hi, I&apos;m <span className="text-emerald">Jose Pablo</span>.
         </motion.h1>
@@ -66,11 +67,11 @@ export function Hero() {
           className="mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-muted md:text-lg"
         >
           I build and operate cloud-native, self-service platforms across AWS, Azure, GCP,
-          and OCI — serving 10,000+ customers and 1,000+ internal apps. I care about
-          developer experience, observability, and secure-by-default systems.
+          and OCI. I care about developer experience, observability, and secure-by-default
+          systems.
         </motion.p>
 
-        <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
+        <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
           <a
             href="#projects"
             className="inline-flex items-center gap-2 rounded-[10px] bg-emerald px-5 py-3 font-mono text-sm font-semibold text-cream shadow-glow-green transition-transform hover:-translate-y-0.5"
@@ -95,7 +96,7 @@ export function Hero() {
           ) : null}
         </motion.div>
 
-        <motion.div variants={item} className="mt-7 flex items-center gap-4">
+        <motion.div variants={item} className="mt-5 flex items-center gap-4 sm:mt-7">
           <a
             href={site.links.linkedin}
             target="_blank"
@@ -116,23 +117,26 @@ export function Hero() {
           </a>
         </motion.div>
       </motion.div>
+      </div>
 
-      {/* Soft scroll-down cue to the About section (hidden on small screens to
-          avoid overlapping the stacked CTAs/socials on phones) */}
+      {/* About me scroll cue — in normal flow (below the content) so it stays
+          responsive and never overlaps the CTAs/socials on phones. */}
       <motion.a
         href="#about"
         aria-label="Scroll to About"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-muted transition-colors hover:text-mint sm:block"
+        className="mx-auto mt-4 flex shrink-0 flex-col items-center gap-1 text-muted transition-colors hover:text-mint sm:mt-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
       >
         <motion.span
           className="flex flex-col items-center gap-1"
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="font-mono text-[0.7rem] uppercase tracking-widest">About me</span>
+          <span className="font-mono text-[0.65rem] uppercase tracking-widest sm:text-[0.7rem]">
+            About me
+          </span>
           <ArrowDown className="h-5 w-5" />
         </motion.span>
       </motion.a>
